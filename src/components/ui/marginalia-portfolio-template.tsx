@@ -117,7 +117,7 @@ export type MarginaliaPortfolioTemplateProps = {
   signature?: string
   /** Which sheets to show, in order. */
   sections?: MgnSection[]
-  colors?: { paper?: string; night?: string; ink?: string; pen?: string }
+  colors?: { paper?: string; night?: string; ink?: string; pen?: string; nightText?: string }
   /** href: a stylesheet for the faces below (null loads nothing). */
   fonts?: { href?: string | null; display?: string; hand?: string; body?: string }
   /** The ink trail on the cover. */
@@ -824,7 +824,7 @@ const CSS = `
 
 .mgn-sheet{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;min-height:var(--mgn-h);padding:clamp(76px,8cqi,130px) clamp(18px,5.2cqi,92px) clamp(56px,6cqi,100px);color:var(--fg)}
 .mgn-sheet[data-tone=paper]{--fg:var(--mgn-ink);--muted:color-mix(in oklab,var(--mgn-ink) 60%,var(--mgn-paper));--rule:color-mix(in oklab,var(--mgn-ink) 16%,var(--mgn-paper));background:var(--mgn-paper)}
-.mgn-sheet[data-tone=night]{--fg:#ecebe7;--muted:color-mix(in oklab,#ecebe7 62%,var(--mgn-night));--rule:color-mix(in oklab,#ecebe7 16%,var(--mgn-night));isolation:isolate}
+.mgn-sheet[data-tone=night]{--fg: var(--mgn-nighttext);--muted:color-mix(in oklab,var(--mgn-nighttext) 62%,var(--mgn-night));--rule:color-mix(in oklab,var(--mgn-nighttext) 16%,var(--mgn-night));isolation:isolate}
 .mgn-sheet>*{width:100%}
 .mgn-sheet-bg{position:absolute;inset:0;z-index:-1;background:var(--mgn-night);pointer-events:none}
 .mgn-grain{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:radial-gradient(color-mix(in oklab,var(--mgn-ink) 9%,transparent) .6px,transparent .7px);background-size:5px 5px}
@@ -848,14 +848,14 @@ const CSS = `
 .mgn-uline path{fill:none;stroke:var(--mgn-pen);stroke-width:2.2;stroke-linecap:round}
 
 /* chrome */
-.mgn-top{position:sticky;top:0;height:0;z-index:50;mix-blend-mode:difference;pointer-events:none}
-.mgn-bar{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:16px clamp(18px,5.2cqi,92px) 14px;color:#fff;font-size:12px;letter-spacing:.06em;pointer-events:auto}
+.mgn-top{position:sticky;top:0;height:0;z-index:50;pointer-events:none}
+.mgn-bar{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:16px clamp(18px,5.2cqi,92px) 14px;14px;background:var(--mgn-paper);color:var(--mgn-ink);border-bottom:1px solid color-mix(in oklab,var(--mgn-ink) 16%,var(--mgn-paper));font-size:12px;letter-spacing:.06em;pointer-events:auto}
 .mgn-bar-right{justify-self:end;display:flex;align-items:baseline;gap:12px}
 .mgn-bar-btn{position:relative;padding:4px 12px;letter-spacing:.06em}
-.mgn-bar-btn .mgn-mark{stroke:#fff;opacity:0;transition:opacity .25s}
+.mgn-bar-btn .mgn-mark{stroke:var(--mgn-pen);opacity:0;transition:opacity .25s}
 .mgn-bar-btn:hover .mgn-mark,.mgn-bar-btn:focus-visible .mgn-mark{opacity:1}
 .mgn-bar-sec{font-family:var(--mgn-hand);font-size:19px;letter-spacing:0;min-width:5ch;text-align:right}
-.mgn-progress{position:absolute;left:0;right:0;bottom:0;height:1px;background:#fff;transform-origin:0 50%;transform:scaleX(0);opacity:.6}
+.mgn-progress{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--mgn-pen);transform-origin:0 50%;transform:scaleX(0);opacity:.6}
 .mgn-hold{position:sticky;top:0;height:0;z-index:60}
 .mgn-index{position:absolute;left:0;right:0;top:0;height:var(--mgn-h);background:var(--mgn-paper);color:var(--mgn-ink);display:flex;flex-direction:column;justify-content:safe center;padding:70px clamp(18px,5.2cqi,92px) 40px;overflow:auto;clip-path:circle(0% at 50% 0%);visibility:hidden;transition:clip-path .7s cubic-bezier(.7,0,.2,1),visibility 0s .7s}
 .mgn-index[data-open=true]{clip-path:circle(150% at 50% 0%);visibility:visible;transition:clip-path .8s cubic-bezier(.7,0,.2,1),visibility 0s}
@@ -952,7 +952,7 @@ const CSS = `
 .mgn-card{position:relative;flex:none;width:clamp(78px,14.2cqi,210px);display:flex;flex-direction:column;align-items:center;will-change:transform}
 .mgn-card>button{display:block;width:100%;border-radius:16%/7.4%;transition:transform .45s cubic-bezier(.2,.9,.2,1.2)}
 .mgn-card>button:hover,.mgn-card>button:focus-visible{transform:translateY(-12px) scale(1.04)}
-.mgn-card-label{margin-top:clamp(12px,1.4cqi,20px);font-size:clamp(17px,1.9cqi,27px);white-space:nowrap}
+.mgn-card-label{margin-top:clamp(12px,1.4cqi,20px);font-size:clamp(15px,1.9cqi,27px);line-height:1.1;text-align:center;width:100%}
 .mgn-card-tag{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%) rotate(-4deg);font-size:clamp(15px,1.6cqi,23px);white-space:nowrap;display:flex;flex-direction:column;align-items:center}
 .mgn-card-tag svg{width:24px;height:30px}
 .mgn-card:nth-child(even) .mgn-card-tag{transform:translateX(-50%) rotate(4deg)}
@@ -2318,7 +2318,7 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
   } = props
   const cvUrl = props.cvUrl === undefined ? DEFAULTS.cvUrl : props.cvUrl
   const signature = props.signature ?? name
-  const colors = { paper: "#ecebe7", night: "#2b2b2e", ink: "#242426", pen: "#7d84ef", ...props.colors }
+  const colors = { paper: "#ecebe7", night: "#2b2b2e", ink: "#242426", pen: "#7d84ef", nightText: "#ecebe7", ...props.colors }
   const fonts = props.fonts || {}
   const fontHref = fonts.href === undefined ? DEFAULT_FONT : fonts.href
   const rootRef = React.useRef(null as HTMLDivElement | null)
@@ -2567,6 +2567,7 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
     "--mgn-night": colors.night,
     "--mgn-ink": colors.ink,
     "--mgn-pen": colors.pen,
+    "--mgn-nighttext": colors.nightText,
     "--mgn-h": height,
     "--mgn-display": fonts.display || "'DM Serif Display', 'Bodoni 72', Didot, Georgia, serif",
     "--mgn-hand": fonts.hand || "Caveat, 'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive",
