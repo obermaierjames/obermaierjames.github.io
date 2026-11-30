@@ -9,8 +9,8 @@ const theme = {
 }
 
 // git add .
-//git commit -m "Describe what changed"
-//git push
+// git commit -m "Describe what changed"
+// git push
 
 export default function App() {
   return (
