@@ -27,7 +27,7 @@ export default function App() {
       
       greeting="Hello!"
       bio="I'm a graduate student in acoustics at Penn State, specializing in [engineering acoustics and noise control]. My interest lies in understanding how sound shapes the human experience and using that to make the things people interact with every day *sound and feel better*. I am currently conducting research under Dr. Daniel Russell on the acoustic properties of handheld sports equipment."
-      portrait="/Headshot.jpg"
+      portrait="Headshot.jpg"
       traits={["creative", "detail-oriented", "sociable", "passionate", "fast learner", "motivated"]}
 
       educationIntro = "I'm in the final semester of my master's degree, closing out my final classes and thesis. Looking to begin working full time in the fall (Late August/Early Semester 2027)."
@@ -54,7 +54,7 @@ export default function App() {
           summary: "What modal patterns are present in a ping pong paddle? How might they affect the impact sound? The performance? How do different materials affect these properties? These are some of the questions that sparked this research project, which I am conducting as part of my master's thesis.",
           challenge: "Set a foundation of knowledge for the modal properties of ping pong paddles, and determine how the modal response of a paddle affects the sound and performance.",
           note: "Some photos of me in the lab and my results!",
-          images: [img("/Results.jpg"), img("/Ping Pong Testing.jpeg"), img("/Paddle-COR.jpg")],
+          images: [img("Results.jpg"), img("Ping Pong Testing.jpeg"), img("Paddle-COR.jpg")],
           tag: "thesis",
           stats: [
             { value: 260, suffix: "+", label: "impact points per paddle"},
@@ -68,7 +68,7 @@ export default function App() {
           year: "2024",
           summary: "As a summer-long internship project at SharkNinja, I designed and built a custom impedance tube to measure the acoustic properties of generic foams and other materials. This involved designing the tube, sourcing and printing/machining parts, and validating the design with measurements.",
           challenge: "Design and build a relatively inexpensive impedance tube to measure the acoustic properties of materials.",
-          images: [img("/Impedance Tube CAD 1.jpg"), img("/Impedance Tube.jpg"), img("/Impedance Tube CAD 2.jpg")],
+          images: [img("Impedance Tube CAD 1.jpg"), img("Impedance Tube.jpg"), img("Impedance Tube CAD 2.jpg")],
         },
       ]}
 
