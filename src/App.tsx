@@ -8,6 +8,10 @@ const theme = {
   pen: "#C9996B",   // all drawn lines
 }
 
+// git add .
+//git commit -m "Describe what changed"
+//git push
+
 export default function App() {
   return (
     <MarginaliaPortfolioTemplate
@@ -50,7 +54,7 @@ export default function App() {
           summary: "What modal patterns are present in a ping pong paddle? How might they affect the impact sound? The performance? How do different materials affect these properties? These are some of the questions that sparked this research project, which I am conducting as part of my master's thesis.",
           challenge: "Set a foundation of knowledge for the modal properties of ping pong paddles, and determine how the modal response of a paddle affects the sound and performance.",
           note: "Some photos of me in the lab and my results!",
-          images: [img("public/Results.jpg"), img("public/Ping Pong Testing.jpeg"), img("public/Paddle-COR.jpg")],
+          images: [img("/Results.jpg"), img("/Ping Pong Testing.jpeg"), img("/Paddle-COR.jpg")],
           tag: "thesis",
           stats: [
             { value: 260, suffix: "+", label: "impact points per paddle"},
@@ -64,7 +68,7 @@ export default function App() {
           year: "2024",
           summary: "As a summer-long internship project at SharkNinja, I designed and built a custom impedance tube to measure the acoustic properties of generic foams and other materials. This involved designing the tube, sourcing and printing/machining parts, and validating the design with measurements.",
           challenge: "Design and build a relatively inexpensive impedance tube to measure the acoustic properties of materials.",
-          images: [img("public/Impedance Tube CAD 1.jpg"), img("public/Impedance Tube.jpg"), img("public/Impedance Tube CAD 2.jpg")],
+          images: [img("/Impedance Tube CAD 1.jpg"), img("/Impedance Tube.jpg"), img("/Impedance Tube CAD 2.jpg")],
         },
       ]}
 
